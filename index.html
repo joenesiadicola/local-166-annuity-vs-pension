@@ -1011,6 +1011,9 @@
                   <button class="pill-btn" type="button" data-rate="5">$5/hr</button>
                   <button class="pill-btn" type="button" data-rate="10">$10/hr</button>
                 </div>
+                <div class="callout-bar" id="cCapCallout" style="margin-top:8px;font-size:11.5px;line-height:1.4;border-left:3px solid var(--gold-400);">
+                  <strong>Individual Cap (hypothetical):</strong> After <strong>2,080 hrs/yr</strong>, the full health rate on every extra hour &mdash; about <strong>$13/hr (estimate)</strong> &mdash; goes straight to your own Annuity.
+                </div>
               </div>
 
               <div class="control-group" style="margin-bottom:4px;">
@@ -1622,6 +1625,7 @@
   const outFam67 = document.getElementById('outFam67');
   const outFam67Sub = document.getElementById('outFam67Sub');
   const cOtCallout = document.getElementById('cOtCallout');
+  const cCapCallout = document.getElementById('cCapCallout');
   const cChartWrap = document.getElementById('cChartWrap');
 
   function updateCalculator() {
@@ -1680,6 +1684,17 @@
 
     cHrsPills.forEach(p => p.classList.toggle('selected', parseInt(p.dataset.hrs, 10) === hrs));
     cRatePills.forEach(p => p.classList.toggle('selected', Math.abs(parseFloat(p.dataset.rate) - rate) < 0.01));
+
+    if (cCapCallout) {
+      const CAP_HRS = 2080, CAP_RATE = 13; // $13/hr is an illustrative H&W rate estimate
+      const past = Math.max(0, hrs - CAP_HRS);
+      const flow = past * CAP_RATE;
+      if (past > 0) {
+        cCapCallout.innerHTML = `<strong>Individual Cap (hypothetical):</strong> At <strong>${hrs.toLocaleString('en-US')} hrs/yr</strong>, <strong>${past.toLocaleString('en-US')} hrs</strong> are past the 2,080-hr cap. At the full <strong>$13/hr (estimate)</strong>, that sends <strong>${fmtMoney(flow)}/yr</strong> straight to your own Annuity &mdash; about <strong>$${(flow / hrs).toFixed(2)}/hr</strong> averaged over all your hours.`;
+      } else {
+        cCapCallout.innerHTML = `<strong>Individual Cap (hypothetical):</strong> At <strong>${hrs.toLocaleString('en-US')} hrs/yr</strong>, you are at or under the 2,080-hr cap, so all of your health money stays in Health. Every hour past 2,080 would send the full <strong>$13/hr (estimate)</strong> straight to your own Annuity.`;
+      }
+    }
 
     outAnn62.textContent = fmtMoney(ann62);
     outContrib.textContent = `${fmtMoney(totalContrib)} put in`;
