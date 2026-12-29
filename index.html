@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>UA Local 166 — Profit Sharing Annuity vs. Local Pension (Member Guide)</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joenesiadicola.github.io/local-166-annuity-vs-pension/">
+<meta property="og:title" content="Where Should New Retirement Dollars Go? — UA Local 166 Member Guide">
+<meta property="og:description" content="Plain-English interactive guide comparing the UA Local 166 Profit Sharing Annuity vs. the Local Pension (1.28% formula) for new reallocated retirement &amp; overtime dollars — while keeping our 113.5% funded Local Pension strong.">
+<meta name="twitter:card" content="summary">
+<style>
+  :root {
+    --navy-950: #08101e;
+    --navy-900: #0d182b;
+    --navy-850: #112038;
+    --navy-800: #162947;
+    --navy-700: #1e385e;
+    --gold-500: #e8a829;
+    --gold-400: #f5b942;
+    --gold-300: #fcd37a;
+    --gold-bg: rgba(245, 185, 66, 0.12);
+    --gold-border: rgba(245, 185, 66, 0.34);
+    --emerald-500: #10b981;
+    --emerald-400: #34d399;
+    --emerald-300: #6ee7b7;
+    --emerald-bg: rgba(52, 211, 153, 0.12);
+    --emerald-border: rgba(52, 211, 153, 0.34);
+    --coral-500: #ef4444;
+    --coral-400: #f87171;
+    --coral-bg: rgba(248, 113, 113, 0.12);
+    --coral-border: rgba(248, 113, 113, 0.32);
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-300: #cbd5e1;
+    --slate-400: #94a3b8;
+    --slate-500: #64748b;
+    --white: #ffffff;
+    --card-bg: rgba(17, 32, 56, 0.84);
+    --card-bg-strong: rgba(22, 41, 71, 0.92);
+    --card-border: rgba(148, 163, 184, 0.18);
+    --player-h: 66px;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.48);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: var(--font);
+    background: var(--navy-950);
+    color: var(--slate-100);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* App Shell */
+  .app {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(circle at 18% 12%, #172d50 0%, #0d182b 52%, #08101e 100%);
+    overflow: hidden;
+  }
+
+  .stage {
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+    height: calc(100% - var(--player-h));
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 18px;
+  }
+
+  .deck {
+    position: relative;
+    width: 100%;
+    max-width: 1280px;
+    height: 100%;
+    max-height: 740px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg), 0 0 0 1px rgba(245, 185, 66, 0.14);
+    background: linear-gradient(155deg, #0f1e36 0%, #0a1426 60%, #08101e 100%);
+  }
+
+  /* Slide Base */
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 28px 38px 24px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(36px) scale(0.99);
+    transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.42s;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(245, 185, 66, 0.35) transparent;
+  }
+
+  .slide::-webkit-scrollbar { width: 6px; }
+  .slide::-webkit-scrollbar-thumb { background: rgba(245, 185, 66, 0.3); border-radius: 999px; }
+
+  .slide.prev-exit { transform: translateX(-36px) scale(0.99); }
+  .slide.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0) scale(1);
+    z-index: 2;
+  }
+
+  /* Staggered Entrance */
+  .slide .anim {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  .slide.active .anim { opacity: 1; transform: translateY(0); }
+
+  /* Headers & Typography */
+  .slide-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-400);
+    margin-bottom: 5px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 20px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--gold-400);
+  }
+
+  h1.hero-title {
+    font-size: clamp(30px, 4.2vw, 52px);
+    line-height: 1.07;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--white);
+  }
+  h1.hero-title .accent { color: var(--gold-400); }
+  h1.hero-title .accent-green { color: var(--emerald-400); }
+
+  h2.slide-title {
+    font-size: clamp(21px, 2.35vw, 30px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+  h2.slide-title .accent { color: var(--gold-400); }
+  h2.slide-title .accent-green { color: var(--emerald-400); }
+
+  .slide-sub {
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: var(--slate-300);
+    margin-top: 5px;
+    max-width: 820px;
+  }
+
+  .badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .badge-gold { background: var(--gold-bg); color: var(--gold-300); border: 1px solid var(--gold-border); }
+  .badge-emerald { background: var(--emerald-bg); color: var(--emerald-300); border: 1px solid var(--emerald-border); }
+  .badge-coral { background: var(--coral-bg); color: #fca5a5; border: 1px solid var(--coral-border); }
+  .badge-slate { background: rgba(148, 163, 184, 0.14); color: var(--slate-200); border: 1px solid rgba(148, 163, 184, 0.28); }
+
+  /* Cards & Grids */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+  }
+  .card-emerald {
+    background: linear-gradient(155deg, rgba(16, 185, 129, 0.12) 0%, rgba(17, 32, 56, 0.9) 100%);
+    border: 1px solid var(--emerald-border);
+  }
+  .card-gold {
+    background: linear-gradient(155deg, rgba(245, 185, 66, 0.12) 0%, rgba(17, 32, 56, 0.9) 100%);
+    border: 1px solid var(--gold-border);
+  }
+  .card-coral {
+    background: linear-gradient(155deg, rgba(248, 113, 113, 0.10) 0%, rgba(17, 32, 56, 0.9) 100%);
+    border: 1px solid var(--coral-border);
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+  .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--slate-400); }
+  .kpi-val { font-size: clamp(22px, 2.5vw, 32px); font-weight: 800; line-height: 1.12; margin: 4px 0 3px; }
+  .kpi-sub { font-size: 12px; color: var(--slate-300); line-height: 1.4; }
+
+  .text-gold { color: var(--gold-400); }
+  .text-emerald { color: var(--emerald-400); }
+  .text-coral { color: var(--coral-400); }
+  .text-slate { color: var(--slate-400); }
+
+  /* Cover Slide */
+  .cover-wrap {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .cover-lead {
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--slate-200);
+    margin: 16px 0 22px;
+    max-width: 600px;
+  }
+  .cover-cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+    color: #08101e;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(245, 185, 66, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    text-decoration: none;
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(245, 185, 66, 0.38); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--white);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+    text-decoration: none;
+  }
+  .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--gold-400); }
+
+  .cover-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cover-stat {
+    background: rgba(17, 32, 56, 0.88);
+    border: 1px solid var(--card-border);
+    border-left: 4px solid var(--gold-400);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+  }
+  .cover-stat.green { border-left-color: var(--emerald-400); }
+  .cover-stat.coral { border-left-color: var(--coral-400); }
+
+  /* Comparison Table / Rows (Slide 3) */
+  .cmp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .cmp-item {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cmp-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--gold-300);
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cmp-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .cmp-box {
+    border-radius: 8px;
+    padding: 9px 10px;
+    font-size: 12px;
+    line-height: 1.42;
+  }
+  .cmp-box.ann {
+    background: rgba(52, 211, 153, 0.10);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    color: #d1fae5;
+  }
+  .cmp-box.pen {
+    background: rgba(148, 163, 184, 0.10);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    color: var(--slate-200);
+  }
+  .cmp-box strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+  .cmp-box.ann strong { color: var(--emerald-400); }
+  .cmp-box.pen strong { color: var(--coral-400); }
+
+  /* Tabs & Pills */
+  .tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: rgba(17, 32, 56, 0.8);
+    color: var(--slate-200);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { border-color: var(--gold-400); color: var(--white); }
+  .tab-btn.active {
+    background: var(--gold-400);
+    border-color: var(--gold-400);
+    color: #08101e;
+  }
+
+  .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .pill-btn {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: rgba(8, 16, 30, 0.65);
+    color: var(--slate-200);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .pill-btn:hover { border-color: var(--gold-400); color: var(--white); }
+  .pill-btn.selected {
+    background: var(--gold-400);
+    border-color: var(--gold-400);
+    color: #08101e;
+  }
+
+  /* Sliders */
+  .control-group { margin-bottom: 11px; }
+  .control-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--slate-200);
+    margin-bottom: 5px;
+  }
+  .control-val { font-size: 16px; font-weight: 800; color: var(--gold-400); }
+
+  input[type="range"].calc-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.25);
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"].calc-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--gold-400);
+    border: 3px solid #08101e;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+  }
+  input[type="range"].calc-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--gold-400);
+    border: 3px solid #08101e;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+  }
+
+  /* Calculator Layout (Slide 6) */
+  .calc-layout {
+    display: grid;
+    grid-template-columns: 0.92fr 1.28fr;
+    gap: 14px;
+    align-items: stretch;
+  }
+  .calc-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .mini-kpi {
+    background: rgba(8, 16, 30, 0.65);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 9px 10px;
+  }
+  .mini-kpi.green { border-color: var(--emerald-border); background: rgba(16, 185, 129, 0.10); }
+  .mini-kpi.gold { border-color: var(--gold-border); background: rgba(245, 185, 66, 0.09); }
+  .mini-kpi .mk-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-400); }
+  .mini-kpi .mk-val { font-size: 18px; font-weight: 800; line-height: 1.15; margin: 3px 0 2px; color: var(--white); }
+  .mini-kpi.green .mk-val { color: var(--emerald-400); }
+  .mini-kpi.gold .mk-val { color: var(--gold-400); }
+  .mini-kpi .mk-sub { font-size: 10.5px; color: var(--slate-300); line-height: 1.25; }
+
+  .callout-bar {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    background: var(--gold-bg);
+    border: 1px solid var(--gold-border);
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--gold-300);
+  }
+  .callout-bar.green {
+    background: var(--emerald-bg);
+    border-color: var(--emerald-border);
+    color: #d1fae5;
+  }
+
+  /* Chart Boxes */
+  .svg-wrap {
+    width: 100%;
+    background: rgba(8, 16, 30, 0.55);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+  }
+  .svg-wrap svg { width: 100%; height: auto; display: block; }
+
+  /* Milestone Timeline (Slide 7) */
+  .milestone-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .ms-btn {
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    color: var(--slate-200);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .ms-btn:hover { border-color: var(--gold-400); }
+  .ms-btn.active {
+    background: linear-gradient(145deg, rgba(245, 185, 66, 0.18), rgba(17, 32, 56, 0.95));
+    border-color: var(--gold-400);
+    box-shadow: 0 0 0 1px rgba(245, 185, 66, 0.35);
+  }
+  .ms-btn .ms-age { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-400); }
+  .ms-btn .ms-title { font-size: 14px; font-weight: 800; color: var(--white); margin-top: 2px; }
+  .ms-btn .ms-tag { font-size: 11.5px; color: var(--slate-300); margin-top: 2px; }
+
+  /* PBGC Bar (Slide 8) */
+  .bar-track {
+    width: 100%;
+    height: 30px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.16);
+    overflow: hidden;
+    position: relative;
+    margin: 8px 0;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #08101e;
+    white-space: nowrap;
+  }
+  .bar-fill.green { background: linear-gradient(90deg, var(--emerald-500), var(--emerald-400)); }
+  .bar-fill.coral { background: linear-gradient(90deg, #dc2626, var(--coral-400)); color: #fff; }
+  .bar-fill.gold { background: linear-gradient(90deg, var(--gold-500), var(--gold-400)); }
+
+  /* Rollover Diagram (Slide 9) */
+  .flow-card {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 14px;
+    align-items: center;
+    padding: 18px 20px;
+    border-radius: var(--radius-lg);
+    margin-bottom: 12px;
+  }
+  .flow-box {
+    background: rgba(8, 16, 30, 0.72);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .flow-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* Takeaway List (Slide 10) */
+  .takeaway-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .takeaway-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 11px 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--slate-200);
+  }
+  .tk-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--gold-400);
+    color: #08101e;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* Player Bar */
+  .player {
+    height: var(--player-h);
+    flex-shrink: 0;
+    background: rgba(8, 16, 30, 0.94);
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    gap: 14px;
+    position: relative;
+    z-index: 10;
+  }
+  .progress-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-400), var(--emerald-400));
+    transition: width 0.35s ease;
+  }
+  .player-left, .player-center, .player-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-chip {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold-400);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .nav-btn {
+    height: 36px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--white);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .nav-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: var(--gold-400); }
+  .nav-btn.play-active { background: var(--gold-400); color: #08101e; border-color: var(--gold-400); }
+
+  .dots {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(148, 163, 184, 0.35);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+  }
+  .dot.active { width: 26px; background: var(--gold-400); }
+  .slide-counter { font-size: 12px; font-weight: 700; color: var(--slate-300); min-width: 48px; text-align: right; }
+
+  /* Responsive Mobile */
+  @media (max-width: 960px) {
+    .stage { padding: 8px; }
+    .deck { max-height: none; border-radius: 14px; }
+    .slide { padding: 20px 18px 22px; }
+    .cover-wrap, .grid-2, .grid-3, .grid-4, .cmp-grid, .calc-layout, .milestone-nav {
+      grid-template-columns: 1fr;
+    }
+    .calc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cmp-cols { grid-template-columns: 1fr; }
+    .flow-card { grid-template-columns: 1fr; text-align: center; }
+    .slide-header { flex-direction: column; gap: 8px; }
+    .brand-chip { display: none; }
+    .player { padding: 0 12px; gap: 8px; }
+    .nav-btn span.lbl { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <div class="deck" id="deck">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active" data-slide="0">
+        <div class="cover-wrap">
+          <div>
+            <div class="eyebrow anim" style="--d:40ms">UA Local 166 Member Retirement Guide</div>
+            <h1 class="hero-title anim" style="--d:100ms">
+              Where Should <span class="accent">New</span> Retirement Dollars Go?
+            </h1>
+            <p class="cover-lead anim" style="--d:160ms">
+              A plain-English look at our <strong class="text-emerald">Profit Sharing Annuity</strong> vs. our <strong class="text-gold">Local 166 Pension (1.28% formula)</strong> for new reallocated retirement and overtime dollars — while keeping our Local Pension strong and untouched.
+            </p>
+            <div class="cover-cta-row anim" style="--d:220ms">
+              <button class="btn-primary" id="startBtn" type="button">Start Presentation &#8594;</button>
+              <button class="btn-secondary" id="jumpCalcBtn" type="button">Jump to Overtime Calculator</button>
+            </div>
+            <div style="margin-top:18px;font-size:12px;color:var(--slate-400);" class="anim" style="--d:260ms">
+              Built from audited May 31, 2025 DOL Form 5500 filings, Sept 2025 Annual Funding Notice, 2016 SPD &amp; July 2026 SMM.
+            </div>
+          </div>
+
+          <div class="cover-panel anim" style="--d:200ms">
+            <div class="cover-stat">
+              <div class="kpi-label">Local 166 Pension Health</div>
+              <div class="kpi-val text-gold num">113.5% Funded</div>
+              <div class="kpi-sub">Green Zone &bull; #27 of 128 U.S. UA local pensions &bull; $94.98M net assets. We are <strong>not</strong> taking a dime out of it.</div>
+            </div>
+            <div class="cover-stat green">
+              <div class="kpi-label">Profit Sharing Annuity</div>
+              <div class="kpi-val text-emerald num">100% Yours</div>
+              <div class="kpi-sub">Your own account from day one &bull; compounds for decades &bull; 100% goes to your family if anything happens to you.</div>
+            </div>
+            <div class="cover-stat coral">
+              <div class="kpi-label">New Jan 1, 2027 Rule</div>
+              <div class="kpi-val" style="color:var(--white);font-size:21px;">One-Way Door</div>
+              <div class="kpi-sub">You can roll Annuity dollars <strong>into</strong> the Local Pension at retirement — never the other way around.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: FIRST, THE GOOD NEWS -->
+      <section class="slide" data-slide="1">
+        <div class="slide-header anim" style="--d:40ms">
+          <div>
+            <div class="eyebrow">01 &bull; Starting From Strength</div>
+            <h2 class="slide-title">First, the Good News: Our Local Pension Is <span class="accent-green">Rock Solid</span></h2>
+            <p class="slide-sub">This is <strong>not</strong> about attacking the Local Pension or taking a penny out of it. Our Local Pension is already healthy and thriving — so we can honestly ask where <em>new</em> dollars work hardest for our families.</p>
+          </div>
+          <span class="badge-pill badge-emerald">Green Zone &bull; Audited 5/31/2025</span>
+        </div>
+
+        <div class="grid-4 anim" style="--d:110ms;margin-bottom:14px;">
+          <div class="card card-emerald">
+            <div class="kpi-label">Funded Status</div>
+            <div class="kpi-val text-emerald num">113.5%</div>
+            <div class="kpi-sub"><strong>#27 of 128</strong> U.S. UA local pensions (national median is 101.2%).</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Audited Net Assets</div>
+            <div class="kpi-val text-gold num">$94.98M</div>
+            <div class="kpi-sub">$94,983,940 audited net assets in Plan 001 (EIN 51-6132690).</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Positive Cash Flow</div>
+            <div class="kpi-val text-emerald num">+$2.34M/yr</div>
+            <div class="kpi-sub">$6.33M employer contributions in vs. $3.99M benefits paid out — before investment gains.</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Active / Retired Ratio</div>
+            <div class="kpi-val text-gold num">2.12 to 1</div>
+            <div class="kpi-sub">710 active working members supporting 335 retirees (healthy work base).</div>
+          </div>
+        </div>
+
+        <div class="grid-2 anim" style="--d:180ms;flex:1;">
+          <div class="card card-gold" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div class="kpi-label text-gold">What Changed June 1, 2025</div>
+              <h3 style="font-size:18px;margin:6px 0 8px;color:var(--white);">The New Local Pension Formula Is 1.28%</h3>
+              <p style="font-size:13.5px;line-height:1.52;color:var(--slate-200);">
+                Effective <strong>June 1, 2025</strong>, every $100 of employer contributions into the Local Pension earns <strong>$1.28/month</strong> for life starting at age 62 (5-year vesting at 870 hrs/yr; early retirement from 55 with a reduced check).
+              </p>
+              <p style="font-size:13px;line-height:1.5;color:var(--slate-300);margin-top:8px;">
+                For perspective, from 1995–2006 that same multiplier was <strong>2.3%–2.4%</strong>. At 1.28%, the Local Pension is a steady floor — not a wealth-building engine for new dollars.
+              </p>
+            </div>
+            <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(245,185,66,0.25);font-size:12px;color:var(--gold-300);">
+              Source: Audited Form 5500 (5/31/2025) &amp; Sept 2025 Annual Funding Notice.
+            </div>
+          </div>
+
+          <div class="card card-emerald" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div class="kpi-label text-emerald">Meanwhile, Our Profit Sharing Annuity</div>
+              <h3 style="font-size:18px;margin:6px 0 8px;color:var(--white);">$61.61M Across 1,066 Members</h3>
+              <p style="font-size:13.5px;line-height:1.52;color:var(--slate-200);">
+                Our Local 166 Profit Sharing Annuity Plan (EIN 35-1953097, Plan 001) holds <strong>$61,605,439</strong> in individual member accounts.
+              </p>
+              <p style="font-size:13px;line-height:1.5;color:var(--slate-300);margin-top:8px;">
+                Because our Local Pension is already <strong>113.5% funded</strong> with positive cash flow, steering <strong>new reallocated dollars</strong> into your personal Annuity strengthens your family without weakening the Pension.
+              </p>
+            </div>
+            <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(52,211,153,0.25);font-size:12px;color:var(--emerald-300);">
+              Keep the Local Pension strong &bull; Put NEW dollars where they multiply for you.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: PLAIN-ENGLISH RULES SIDE-BY-SIDE -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header anim" style="--d:40ms">
+          <div>
+            <div class="eyebrow">02 &bull; Plain-English Rules</div>
+            <h2 class="slide-title">Annuity vs. Local Pension: <span class="accent">Side-by-Side</span></h2>
+            <p class="slide-sub">No legalese. Here is how each plan actually treats every new dollar you earn on the jobsite.</p>
+          </div>
+          <span class="badge-pill badge-gold">6 Key Differences</span>
+        </div>
+
+        <div class="cmp-grid anim" style="--d:110ms;">
+          <div class="cmp-item">
+            <div class="cmp-title"><span>1. Who Owns the Money?</span><span class="badge-pill badge-emerald" style="padding:2px 8px;font-size:10px;">Annuity Wins</span></div>
+            <div class="cmp-cols">
+              <div class="cmp-box ann"><strong>Annuity</strong>100% yours from day one in your own named account.</div>
+              <div class="cmp-box pen"><strong>Local Pension</strong>Pooled fund; 5-year vesting (870 hrs/yr). You own a formula promise, not an account.</div>
+            </div>
+          </div>
+
+          <div class="cmp-item">
+            <div class="cmp-title"><span>2. Investment Growth &amp; Compounding</span><span class="badge-pill badge-emerald" style="padding:2px 8px;font-size:10px;">Annuity Wins</span></div>
+            <div class="cmp-cols">
+              <div class="cmp-box ann"><strong>Annuity</strong>Every dollar compounds for you over 10, 20, or 30+ years.</div>
+              <div class="cmp-box pen"><strong>Local Pension</strong>Flat 1.28% credit whether you are 30 or 57. The fund keeps the compounding.</div>
+            </div>
+          </div>
+
+          <div class="cmp-item">
+            <div class="cmp-title"><span>3. If You Pass Away Early</span><span class="badge-pill badge-emerald" style="padding:2px 8px;font-size:10px;">Annuity Wins</span></div>
+            <div class="cmp-cols">
+              <div class="cmp-box ann"><strong>Annuity</strong>100% of your balance + every penny of growth goes to your spouse, kids, or beneficiary.</div>
+              <div class="cmp-box pen"><strong>Local Pension</strong>Pre-retirement (no spouse, 10+ credits): 50% of raw contributions, zero growth. Single Life stops at death.</div>
+            </div>
+          </div>
+
+          <div class="cmp-item">
+            <div class="cmp-title"><span>4. Retirement Flexibility</span><span class="badge-pill badge-emerald" style="padding:2px 8px;font-size:10px;">Annuity Wins</span></div>
+            <div class="cmp-cols">
+              <div class="cmp-box ann"><strong>Annuity</strong>Lump sum, monthly withdrawals, IRA rollover, or bridge early retirement on your terms.</div>
+              <div class="cmp-box pen"><strong>Local Pension</strong>Fixed monthly check at 62 (reduced if taken 55–61); survivor option permanently cuts your check.</div>
+            </div>
+          </div>
+
+          <div class="cmp-item">
+            <div class="cmp-title"><span>5. Industry Downturn Protection</span><span class="badge-pill badge-emerald" style="padding:2px 8px;font-size:10px;">Annuity Wins</span></div>
+            <div class="cmp-cols">
+              <div class="cmp-box ann"><strong>Annuity</strong>Safe in your own individual account — never depends on future local man-hours.</div>
+              <div class="cmp-box pen"><strong>Local Pension</strong>If a multi-decade crash hits, federal PBGC cap is just $35.75/mo per year of service (no COLA).</div>
+            </div>
+          </div>
+
+          <div class="cmp-item">
+            <div class="cmp-title"><span>6. Jan 1, 2027 Rollover Option</span><span class="badge-pill badge-gold" style="padding:2px 8px;font-size:10px;">One-Way Door</span></div>
+            <div class="cmp-cols">
+              <div class="cmp-box ann"><strong>Annuity</strong>Can roll $5,000+ INTO the Local Pension at retirement if you want a monthly check later.</div>
+              <div class="cmp-box pen"><strong>Local Pension</strong>Locked in forever — you can NEVER roll Local Pension dollars out into your Annuity.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: WHY COMPOUNDING CRUSHES A FLAT 1.28% -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header anim" style="--d:40ms">
+          <div>
+            <div class="eyebrow">03 &bull; The Math of Time</div>
+            <h2 class="slide-title">Why Compounding Crushes a <span class="accent">Flat 1.28%</span></h2>
+            <p class="slide-sub">The Local Pension pays the exact same flat $0.0128/mo per dollar whether you earn it at age 30 or age 57. In your Annuity, time turns every early dollar into a snowball.</p>
+          </div>
+          <span class="badge-pill badge-emerald">Interactive Return Slider</span>
+        </div>
+
+        <div class="grid-2 anim" style="--d:110ms;grid-template-columns:1.35fr 0.75fr;flex:1;align-items:stretch;">
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap;">
+              <div>
+                <div class="kpi-label">What $1 Contributed Today Grows To By Age 62</div>
+                <div style="font-size:12.5px;color:var(--slate-300);margin-top:2px;">Drag the illustrative annual return slider to see how time multiplies your money.</div>
+              </div>
+              <div style="min-width:190px;">
+                <div class="control-label" style="margin-bottom:3px;">
+                  <span>Illustrative Return</span>
+                  <span class="control-val num" id="s4RateLabel">7.0%</span>
+                </div>
+                <input type="range" class="calc-slider" id="s4RateSlider" min="5" max="9" step="0.5" value="7">
+              </div>
+            </div>
+            <div class="svg-wrap" id="s4ChartWrap"></div>
+            <div style="font-size:11.5px;color:var(--slate-400);margin-top:8px;">
+              Annual compounding: (1 + r)<sup>years</sup>. Illustrative market returns are not guaranteed; shown at 5%–9% (7% default) for side-by-side comparison.
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card card-emerald" style="flex:1;">
+              <div class="kpi-label text-emerald">Age 30 Dollar (32 Years)</div>
+              <div class="kpi-val text-emerald num" id="s4Age30Val">$8.72</div>
+              <div class="kpi-sub">Every $1 put in your Annuity at 30 grows to <strong id="s4Age30Text">$8.72</strong> by age 62. Your money works 32 years for <em>your</em> family.</div>
+            </div>
+            <div class="card card-gold" style="flex:1;">
+              <div class="kpi-label text-gold">Age 40 Dollar (22 Years)</div>
+              <div class="kpi-val text-gold num" id="s4Age40Val">$4.43</div>
+              <div class="kpi-sub">Still multiplies more than <strong>4.4&times;</strong> at 7% before you hang up your tools at 62.</div>
+            </div>
+            <div class="card card-coral" style="flex:1;">
+              <div class="kpi-label text-coral">Local Pension (Any Age)</div>
+              <div class="kpi-val text-coral num">$0.0128/mo</div>
+              <div class="kpi-sub">Same flat 1.28% credit at age 30, 40, 50, or 57. Zero personal compounding for younger and mid-career members.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: REAL-LIFE MEMBER EXAMPLES (4-TAB SWITCHER) -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header anim" style="--d:40ms">
+          <div>
+            <div class="eyebrow">04 &bull; Real-Life Jobsite Scenarios</div>
+            <h2 class="slide-title">4 Local 166 Members: <span class="accent-green">See the Difference</span></h2>
+            <p class="slide-sub">Tap each member profile below to compare what new redirected retirement dollars deliver in the Annuity vs. the 1.28% Local Pension (at 7% illustrative return).</p>
+          </div>
+          <span class="badge-pill badge-gold">4 Interactive Profiles</span>
+        </div>
+
+        <div class="tab-bar anim" style="--d:90ms" id="s5Tabs">
+          <button class="tab-btn active" type="button" data-tab="0">1. Young Journeyman (Age 30)</button>
+          <button class="tab-btn" type="button" data-tab="1">2. Heavy Overtime Worker (Age 40)</button>
+          <button class="tab-btn" type="button" data-tab="2">3. Single Parent (Passes at 58)</button>
+          <button class="tab-btn" type="button" data-tab="3">4. Near-Retiree (Age 57)</button>
+        </div>
+
+        <div class="grid-2 anim" style="--d:140ms;grid-template-columns:1.05fr 0.95fr;flex:1;align-items:stretch;">
+          <div class="card" id="s5DetailsCard" style="display:flex;flex-direction:column;justify-content:space-between;"></div>
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div class="kpi-label" id="s5ChartTitle">Side-by-Side Comparison</div>
+              <div style="font-size:12.5px;color:var(--slate-300);margin-top:3px;" id="s5ChartSub"></div>
+            </div>
+            <div class="svg-wrap" id="s5ChartWrap" style="margin:10px 0;"></div>
+            <div class="callout-bar green" id="s5Takeaway" style="margin-top:0;"></div>
+          </div>
+        </div>
+      </section>
+      <!-- SLIDE 6: INTERACTIVE PERSONAL WEALTH & OVERTIME CALCULATOR -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header anim" style="--d:30ms;margin-bottom:10px;">
+          <div>
+            <div class="eyebrow">05 &bull; Your Personal Numbers</div>
+            <h2 class="slide-title">Interactive Wealth &amp; <span class="accent">Overtime Calculator</span></h2>
+            <p class="slide-sub">Adjust your age, annual hours, and redirected hourly rate to see how the Annuity rewards hard work and overtime.</p>
+          </div>
+          <span class="badge-pill badge-emerald">Live Interactive Model</span>
+        </div>
+
+        <div class="calc-layout anim" style="--d:90ms;flex:1;">
+          <!-- Controls -->
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;">
+            <div>
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Current Age (Retiring at 62)</span>
+                  <span class="control-val num" id="cAgeVal">40 yrs (22 yrs left)</span>
+                </div>
+                <input type="range" class="calc-slider" id="cAge" min="22" max="60" step="1" value="40">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Annual Hours Worked</span>
+                  <span class="control-val num" id="cHrsVal">2,000 hrs/yr</span>
+                </div>
+                <input type="range" class="calc-slider" id="cHrs" min="1500" max="4000" step="100" value="2000">
+                <div class="pill-row" id="cHrsPills">
+                  <button class="pill-btn selected" type="button" data-hrs="2000">2,000 Standard</button>
+                  <button class="pill-btn" type="button" data-hrs="2500">2,500 Heavy OT</button>
+                  <button class="pill-btn" type="button" data-hrs="3500">3,500 Max OT</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Redirected Rate Into Retirement</span>
+                  <span class="control-val num" id="cRateVal">$3.00/hr ($6,000/yr)</span>
+                </div>
+                <input type="range" class="calc-slider" id="cRate" min="1" max="10" step="0.25" value="3">
+                <div class="pill-row" id="cRatePills">
+                  <button class="pill-btn" type="button" data-rate="2.5">$2.50/hr</button>
+                  <button class="pill-btn selected" type="button" data-rate="3">$3/hr</button>
+                  <button class="pill-btn" type="button" data-rate="5">$5/hr</button>
+                  <button class="pill-btn" type="button" data-rate="10">$10/hr</button>
+                </div>
+              </div>
+
+              <div class="control-group" style="margin-bottom:4px;">
+                <div class="control-label">
+                  <span>Illustrative Annual Return (Working Years)</span>
+                  <span class="control-val num" id="cRetVal">7.0%</span>
+                </div>
+                <input type="range" class="calc-slider" id="cRet" min="5" max="9" step="0.5" value="7">
+              </div>
+            </div>
+
+            <div class="callout-bar" id="cOtCallout" style="margin-top:8px;font-size:12px;">
+              Stepping up to <strong>$3, $5, or $10/hr</strong> multiplies the reward for members willing to sacrifice precious time away from family working overtime!
+            </div>
+          </div>
+
+          <!-- Outputs & Dynamic SVG Chart -->
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;">
+            <div class="calc-kpis">
+              <div class="mini-kpi green">
+                <div class="mk-lbl">Annuity at Age 62</div>
+                <div class="mk-val num" id="outAnn62">$294,034</div>
+                <div class="mk-sub num" id="outContrib">$132,000 put in</div>
+              </div>
+              <div class="mini-kpi">
+                <div class="mk-lbl">Pension Check (62)</div>
+                <div class="mk-val num" id="outPenMo">$1,690/mo</div>
+                <div class="mk-sub">1.28% flat formula</div>
+              </div>
+              <div class="mini-kpi gold">
+                <div class="mk-lbl">Break-Even Age</div>
+                <div class="mk-val num" id="outBE">76.5</div>
+                <div class="mk-sub" id="outBE5">At 5% in ret.: 88+</div>
+              </div>
+              <div class="mini-kpi green">
+                <div class="mk-lbl">Family Left at 67</div>
+                <div class="mk-val num" id="outFam67">$263,238</div>
+                <div class="mk-sub" id="outFam67Sub">Pension leaves $0</div>
+              </div>
+            </div>
+
+            <div class="svg-wrap" id="cChartWrap" style="flex:1;display:flex;align-items:center;"></div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:7px;font-size:11px;color:var(--slate-400);flex-wrap:wrap;">
+              <span><strong class="text-emerald">&#9644;</strong> Annuity Total Value (checks matched + family balance at 5% in retirement)</span>
+              <span><strong class="text-coral">&#9644;</strong> Local Pension Cumulative Checks (Single Life, $0 left at death)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: REWARDING OVERTIME & PROTECTING YOUR FAMILY -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header anim" style="--d:40ms">
+          <div>
+            <div class="eyebrow">06 &bull; Protecting the People You Work For</div>
+            <h2 class="slide-title">When You Sacrifice Overtime, <span class="accent-green">Your Family Keeps 100%</span></h2>
+            <p class="slide-sub">Baseline example: Age 40 member redirecting $2.50/hr at 2,000 hrs/yr ($5,000/yr) at 7% &rarr; <strong>$245,029</strong> Annuity vs. <strong>$1,408/mo</strong> Local Pension at 62. Tap each milestone below.</p>
+          </div>
+          <span class="badge-pill badge-gold">SSA Avg Male Life: ~82.3</span>
+        </div>
+
+        <div class="milestone-nav anim" style="--d:100ms" id="s7Nav">
+          <button class="ms-btn active" type="button" data-ms="0">
+            <div class="ms-age">Before Age 62</div>
+            <div class="ms-title">Passes at Age 58</div>
+            <div class="ms-tag">~17% of men pass before 62</div>
+          </button>
+          <button class="ms-btn" type="button" data-ms="1">
+            <div class="ms-age">5 Years Retired</div>
+            <div class="ms-title">Age 67</div>
+            <div class="ms-tag">Early retirement years</div>
+          </button>
+          <button class="ms-btn" type="button" data-ms="2">
+            <div class="ms-age">15 Years Retired</div>
+            <div class="ms-title">Age 77</div>
+            <div class="ms-tag">Nearing avg lifespan</div>
+          </button>
+          <button class="ms-btn" type="button" data-ms="3">
+            <div class="ms-age">25 Years Retired</div>
+            <div class="ms-title">Age 87</div>
+            <div class="ms-tag">Past blue-collar average</div>
+          </button>
+        </div>
+
+        <div class="grid-2 anim" style="--d:150ms;flex:1;align-items:stretch;" id="s7Content"></div>
+
+        <div class="callout-bar anim" style="--d:200ms">
+          <strong>Why this matters for overtime workers:</strong> Working nights, shutdowns, and weekends means giving up precious time with your spouse and kids. In the Profit Sharing Annuity, <strong>100% of that sacrifice stays with your family</strong> — every dollar put in plus every penny of growth.
+        </div>
+      </section>
+
+      <!-- SLIDE 8: WHAT IF CONSTRUCTION SLOWS DOWN? (PBGC REALITY CHECK) -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header anim" style="--d:40ms">
+          <div>
+            <div class="eyebrow">07 &bull; Smart Risk Management</div>
+            <h2 class="slide-title">What If Construction Slows Down? <span class="accent">PBGC Reality Check</span></h2>
+            <p class="slide-sub">Local 166's Pension is healthy today (113.5% funded). That is <em>exactly</em> why diversifying new dollars into your own Annuity now is smart protection against a future multi-decade downturn.</p>
+          </div>
+          <span class="badge-pill badge-coral">ERISA &sect;4022A(c)</span>
+        </div>
+
+        <div class="grid-2 anim" style="--d:110ms;flex:1;align-items:stretch;">
+          <div class="card card-coral" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div class="kpi-label text-coral">Federal PBGC Multiemployer Backstop Cap</div>
+              <h3 style="font-size:19px;margin:6px 0 10px;color:var(--white);">Only $35.75/mo Per Year of Service</h3>
+              <p style="font-size:13px;line-height:1.5;color:var(--slate-200);margin-bottom:14px;">
+                If any multiemployer pension fund ever becomes insolvent during a severe multi-decade drop in local man-hours, the federal Pension Benefit Guaranty Corporation (PBGC) caps benefits under ERISA &sect;4022A(c) — with <strong>no cost-of-living adjustments (no COLA)</strong>.
+              </p>
+
+              <div style="font-size:12px;font-weight:700;color:var(--slate-200);display:flex;justify-content:space-between;">
+                <span>Example 30-Year Promised Pension</span>
+                <span class="num">$3,500/mo ($42,000/yr)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill gold" style="width:100%;">100% Earned Promise: $3,500/mo</div>
+              </div>
+
+              <div style="font-size:12px;font-weight:700;color:#fca5a5;display:flex;justify-content:space-between;margin-top:12px;">
+                <span>PBGC Max Guarantee (30 yrs &times; $35.75)</span>
+                <span class="num">$1,072.50/mo ($12,870/yr)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill coral" style="width:30.6%;">30.6% Covered</div>
+              </div>
+            </div>
+            <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(248,113,113,0.28);font-size:12px;color:#fca5a5;">
+              We are NOT saying Local 166 is in trouble — we are 113.5% funded today. We are saying don't put every single new egg in one pooled basket.
+            </div>
+          </div>
+
+          <div class="card card-emerald" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div class="kpi-label text-emerald">Your Profit Sharing Annuity Account</div>
+              <h3 style="font-size:19px;margin:6px 0 10px;color:var(--white);">100% Yours &bull; Never Pooled &bull; Portable</h3>
+              <p style="font-size:13px;line-height:1.5;color:var(--slate-200);margin-bottom:14px;">
+                Every dollar in the Local 166 Profit Sharing Annuity sits in an individual account with <strong>your name on it</strong>.
+              </p>
+
+              <div style="font-size:12px;font-weight:700;color:var(--emerald-300);display:flex;justify-content:space-between;">
+                <span>Your Vested Ownership From Day One</span>
+                <span class="num">100% Yours</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill green" style="width:100%;">100% Personal Account Balance</div>
+              </div>
+
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:14px;font-size:13px;color:var(--slate-200);">
+                <li><strong class="text-emerald">&#10003;</strong> Never relies on future contractor hours or active-to-retiree ratios 25 years from now.</li>
+                <li><strong class="text-emerald">&#10003;</strong> Cannot be reduced by a PBGC multiemployer guarantee cap.</li>
+                <li><strong class="text-emerald">&#10003;</strong> Pairs with our already-strong Local Pension so you have <strong>two</strong> rock-solid pillars.</li>
+              </ul>
+            </div>
+            <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(52,211,153,0.28);font-size:12px;color:var(--emerald-300);">
+              Strong Local Pension floor + Growing Personal Annuity = True Retirement Security.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: THE JAN 1, 2027 "BEST OF BOTH WORLDS" RULE -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header anim" style="--d:40ms">
+          <div>
+            <div class="eyebrow">08 &bull; The Game-Changing Rule</div>
+            <h2 class="slide-title">Jan 1, 2027: The <span class="accent">"Best of Both Worlds"</span> One-Way Door</h2>
+            <p class="slide-sub">Per the July 2026 Summary of Material Modifications (SMM), starting <strong>January 1, 2027</strong>, eligible members retiring from both plans on the same date can roll $5,000+ from their Annuity <em>into</em> the Local Pension.</p>
+          </div>
+          <span class="badge-pill badge-gold">July 2026 SMM</span>
+        </div>
+
+        <div class="anim" style="--d:110ms;flex:1;display:flex;flex-direction:column;justify-content:center;">
+          <!-- YES Arrow -->
+          <div class="flow-card card-emerald">
+            <div class="flow-box" style="border-color:var(--emerald-border);">
+              <div class="kpi-label text-emerald">Start Here</div>
+              <div style="font-size:18px;font-weight:800;color:var(--white);margin-top:3px;">Profit Sharing Annuity</div>
+              <div style="font-size:12px;color:var(--slate-300);margin-top:3px;">Compounds for decades &bull; 100% family protection</div>
+            </div>
+            <div class="flow-arrow text-emerald">
+              <span style="font-size:26px;line-height:1;">&#10145;</span>
+              <span class="badge-pill badge-emerald">YES &bull; Jan 1, 2027+</span>
+              <span style="font-size:11px;color:var(--slate-300);text-transform:none;">$5,000+ rollover at retirement</span>
+            </div>
+            <div class="flow-box">
+              <div class="kpi-label text-gold">Optional Later</div>
+              <div style="font-size:18px;font-weight:800;color:var(--white);margin-top:3px;">Local 166 Pension</div>
+              <div style="font-size:12px;color:var(--slate-300);margin-top:3px;">Convert part or all into a lifetime monthly check if you want</div>
+            </div>
+          </div>
+
+          <!-- NO Arrow -->
+          <div class="flow-card card-coral">
+            <div class="flow-box">
+              <div class="kpi-label text-slate">If Put Here First</div>
+              <div style="font-size:18px;font-weight:800;color:var(--white);margin-top:3px;">Local 166 Pension</div>
+              <div style="font-size:12px;color:var(--slate-300);margin-top:3px;">Flat 1.28% formula &bull; No personal compounding</div>
+            </div>
+            <div class="flow-arrow text-coral">
+              <span style="font-size:26px;line-height:1;">&#10006;</span>
+              <span class="badge-pill badge-coral">NO &bull; Locked Forever</span>
+              <span style="font-size:11px;color:#fca5a5;text-transform:none;">Cannot roll out to Annuity</span>
+            </div>
+            <div class="flow-box" style="opacity:0.65;">
+              <div class="kpi-label text-slate">Closed Door</div>
+              <div style="font-size:18px;font-weight:800;color:var(--slate-300);margin-top:3px;">Profit Sharing Annuity</div>
+              <div style="font-size:12px;color:var(--slate-400);margin-top:3px;">You can never move Pension dollars back into your account</div>
+            </div>
+          </div>
+
+          <div class="callout-bar green" style="margin-top:4px;font-size:13.5px;">
+            <strong>The Bottom Line:</strong> Putting new retirement dollars into the <strong>Annuity keeps BOTH doors open</strong> for every single member. Members who want cash, compounding, and family inheritance keep it in the Annuity — and members who prefer a bigger monthly pension check at retirement can roll Annuity dollars into the Local Pension starting Jan 1, 2027!
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: SUMMARY & MEMBER TAKEAWAY -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header anim" style="--d:40ms">
+          <div>
+            <div class="eyebrow">09 &bull; Member Summary</div>
+            <h2 class="slide-title">5 Plain-English Takeaways for <span class="accent">UA Local 166</span></h2>
+            <p class="slide-sub">Keeping our Local Pension rock-solid while making every new dollar work harder for our brothers, sisters, and their families.</p>
+          </div>
+          <span class="badge-pill badge-emerald">Brotherhood First</span>
+        </div>
+
+        <div class="grid-2 anim" style="--d:110ms;grid-template-columns:1.3fr 0.7fr;flex:1;align-items:stretch;">
+          <ul class="takeaway-list">
+            <li><span class="tk-num">1</span><span><strong>Our Local Pension is already strong:</strong> 113.5% funded (Green Zone, #27 of 128 UA locals), $94.98M net assets, and +$2.34M/yr positive cash flow. We aren't taking a dime out of it.</span></li>
+            <li><span class="tk-num">2</span><span><strong>Compounding beats flat 1.28%:</strong> At 7%, $1 at age 30 grows to $8.72 (and $4.43 at age 40). Redirecting $2.50–$10/hr builds $245k to nearly $1M in personal family wealth.</span></li>
+            <li><span class="tk-num">3</span><span><strong>Rewards overtime sacrifice:</strong> Members who give up nights and weekends working 2,500–3,500 hrs/yr see every extra hour multiply in their own account.</span></li>
+            <li><span class="tk-num">4</span><span><strong>100% family protection &amp; crash insulation:</strong> Every dollar plus growth goes to your spouse or kids if you pass early, and your account is never subject to the $35.75/mo PBGC cap.</span></li>
+            <li><span class="tk-num">5</span><span><strong>Keeps both doors open (Jan 1, 2027):</strong> New dollars in the Annuity can still be rolled into the Local Pension at retirement — while Pension dollars are locked one-way forever.</span></li>
+          </ul>
+
+          <div style="display:flex;flex-direction:column;gap:12px;justify-content:space-between;">
+            <div class="card card-gold">
+              <div class="kpi-label text-gold">Related Local 166 Study</div>
+              <h3 style="font-size:17px;margin:6px 0 8px;color:var(--white);">Health &amp; Welfare Fund Member Study</h3>
+              <p style="font-size:12.5px;line-height:1.48;color:var(--slate-200);margin-bottom:14px;">
+                See how our Health &amp; Welfare Fund built $40.88M in reserves (23.6 months) and ranked #3 of 166 U.S. UA health funds in surplus per member.
+              </p>
+              <a class="btn-primary" href="https://joenesiadicola.github.io/local-166-health-study/" target="_blank" rel="noopener noreferrer" style="width:100%;justify-content:center;">
+                Open Health Fund Study &#8599;
+              </a>
+            </div>
+
+            <div class="card" style="font-size:11.5px;line-height:1.5;color:var(--slate-300);">
+              <div class="kpi-label" style="margin-bottom:5px;">Verified Sources</div>
+              &bull; DOL Form 5500 filings (audited 5/31/2025): Local 166 Pension (EIN 51-6132690, Plan 001) &amp; Profit Sharing Annuity (EIN 35-1953097, Plan 001)<br>
+              &bull; Local 166 Sept 2025 Annual Funding Notice (AFN)<br>
+              &bull; Local 166 2016 SPD &amp; July 2026 SMM (Jan 1, 2027 rollover)<br>
+              &bull; ERISA &sect;4022A(c) PBGC Multiemployer Guarantee Cap<br>
+              &bull; SSA 2023 Period Life Table &amp; SOA Pri-2012 Blue Collar<br>
+              <div style="margin-top:6px;color:var(--slate-400);font-size:10.5px;">Educational member analysis only; not financial or legal advice.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- PLAYER BAR -->
+  <footer class="player">
+    <div class="progress-line" id="progressLine" style="width:10%;"></div>
+    <div class="player-left">
+      <span class="brand-chip">UA Local 166 &bull; Annuity vs. Pension</span>
+      <button class="nav-btn" id="playBtn" type="button" aria-label="Auto-play slides">&#9654; <span class="lbl">Play</span></button>
+    </div>
+    <div class="player-center">
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="player-right">
+      <span class="slide-counter num" id="slideCounter">1 / 10</span>
+      <button class="nav-btn" id="prevBtn" type="button" aria-label="Previous slide">&#8592; <span class="lbl">Prev</span></button>
+      <button class="nav-btn" id="nextBtn" type="button" aria-label="Next slide"><span class="lbl">Next</span> &#8594;</button>
+    </div>
+  </footer>
+</div>
+<script>
+(function() {
+  const fmtMoney = (n) => '$' + Math.round(n).toLocaleString('en-US');
+  const fmtMoney2 = (n) => '$' + n.toFixed(2);
+
+  /* ================= SLIDE NAVIGATION ================= */
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dotsWrap = document.getElementById('dots');
+  const counter = document.getElementById('slideCounter');
+  const progressLine = document.getElementById('progressLine');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const playBtn = document.getElementById('playBtn');
+  const startBtn = document.getElementById('startBtn');
+  const jumpCalcBtn = document.getElementById('jumpCalcBtn');
+  const deck = document.getElementById('deck');
+
+  let current = 0;
+  let playTimer = null;
+
+  slides.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dot' + (i === 0 ? ' active' : '');
+    b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+    b.addEventListener('click', () => { stopPlay(); goTo(i); });
+    dotsWrap.appendChild(b);
+  });
+  const dots = Array.from(dotsWrap.querySelectorAll('.dot'));
+
+  function goTo(idx) {
+    if (idx < 0) idx = 0;
+    if (idx >= slides.length) idx = slides.length - 1;
+    if (idx === current) return;
+    const prev = current;
+    slides[prev].classList.remove('active');
+    if (idx > prev) slides[prev].classList.add('prev-exit');
+    else slides[prev].classList.remove('prev-exit');
+
+    slides[idx].classList.remove('prev-exit');
+    slides[idx].classList.add('active');
+    slides[idx].scrollTop = 0;
+
+    current = idx;
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    counter.textContent = (current + 1) + ' / ' + slides.length;
+    progressLine.style.width = (((current + 1) / slides.length) * 100) + '%';
+  }
+
+  function stopPlay() {
+    if (playTimer) {
+      clearInterval(playTimer);
+      playTimer = null;
+      playBtn.classList.remove('play-active');
+      playBtn.innerHTML = '&#9654; <span class="lbl">Play</span>';
+    }
+  }
+
+  function togglePlay() {
+    if (playTimer) { stopPlay(); return; }
+    playBtn.classList.add('play-active');
+    playBtn.innerHTML = '&#10074;&#10074; <span class="lbl">Pause</span>';
+    playTimer = setInterval(() => {
+      if (current < slides.length - 1) goTo(current + 1);
+      else goTo(0);
+    }, 9500);
+  }
+
+  prevBtn.addEventListener('click', () => { stopPlay(); goTo(current - 1); });
+  nextBtn.addEventListener('click', () => { stopPlay(); goTo(current + 1); });
+  playBtn.addEventListener('click', togglePlay);
+  if (startBtn) startBtn.addEventListener('click', () => { stopPlay(); goTo(1); });
+  if (jumpCalcBtn) jumpCalcBtn.addEventListener('click', () => { stopPlay(); goTo(5); });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { stopPlay(); goTo(current + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { stopPlay(); goTo(current - 1); }
+    else if (e.key === 'Home') { stopPlay(); goTo(0); }
+    else if (e.key === 'End') { stopPlay(); goTo(slides.length - 1); }
+  });
+
+  let touchX = null;
+  deck.addEventListener('touchstart', (e) => {
+    if (e.target && e.target.tagName === 'INPUT') { touchX = null; return; }
+    touchX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  deck.addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 55) {
+      stopPlay();
+      if (dx < 0) goTo(current + 1);
+      else goTo(current - 1);
+    }
+    touchX = null;
+  }, { passive: true });
+
+  /* ================= SLIDE 4: COMPOUNDING CHART ================= */
+  const s4Slider = document.getElementById('s4RateSlider');
+  const s4RateLabel = document.getElementById('s4RateLabel');
+  const s4ChartWrap = document.getElementById('s4ChartWrap');
+  const s4Age30Val = document.getElementById('s4Age30Val');
+  const s4Age30Text = document.getElementById('s4Age30Text');
+  const s4Age40Val = document.getElementById('s4Age40Val');
+
+  function renderSlide4() {
+    const r = parseFloat(s4Slider.value) / 100;
+    s4RateLabel.textContent = (r * 100).toFixed(1) + '%';
+    const items = [
+      { label: 'Age 30', sub: '32 yrs to 62', yrs: 32 },
+      { label: 'Age 40', sub: '22 yrs to 62', yrs: 22 },
+      { label: 'Age 50', sub: '12 yrs to 62', yrs: 12 },
+      { label: 'Age 57', sub: '5 yrs to 62', yrs: 5 }
+    ].map(d => ({ ...d, val: Math.pow(1 + r, d.yrs) }));
+
+    s4Age30Val.textContent = fmtMoney2(items[0].val);
+    s4Age30Text.textContent = fmtMoney2(items[0].val);
+    s4Age40Val.textContent = fmtMoney2(items[1].val);
+
+    const maxV = Math.max(10, items[0].val * 1.15);
+    const W = 620, H = 265, padL = 52, padR = 24, padT = 26, padB = 52;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const barW = 78;
+    const gap = (plotW - barW * items.length) / (items.length + 1);
+
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Growth of $1 contributed at different ages">`;
+    // Grid lines
+    for (let i = 0; i <= 4; i++) {
+      const gv = (maxV / 4) * i;
+      const gy = padT + plotH - (gv / maxV) * plotH;
+      svg += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4 4"/>`;
+      svg += `<text x="${padL - 8}" y="${gy + 4}" text-anchor="end" fill="#94a3b8" font-size="11" font-weight="600">$${gv.toFixed(0)}</text>`;
+    }
+    // $1 baseline line
+    const baseY = padT + plotH - (1 / maxV) * plotH;
+    svg += `<line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="#f87171" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+    svg += `<text x="${W - padR}" y="${baseY - 5}" text-anchor="end" fill="#f87171" font-size="10.5" font-weight="700">Original $1 put in (Pension pays flat 1.28% at every age)</text>`;
+
+    items.forEach((d, idx) => {
+      const x = padL + gap + idx * (barW + gap);
+      const bh = (d.val / maxV) * plotH;
+      const y = padT + plotH - bh;
+      const fill = idx === 0 ? '#34d399' : idx === 1 ? '#10b981' : idx === 2 ? '#f5b942' : '#e8a829';
+      svg += `<rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="8" fill="${fill}" opacity="0.92"/>`;
+      svg += `<text x="${x + barW / 2}" y="${y - 7}" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">${fmtMoney2(d.val)}</text>`;
+      svg += `<text x="${x + barW / 2}" y="${padT + plotH + 18}" text-anchor="middle" fill="#f1f5f9" font-size="12.5" font-weight="700">${d.label}</text>`;
+      svg += `<text x="${x + barW / 2}" y="${padT + plotH + 34}" text-anchor="middle" fill="#94a3b8" font-size="10.5">${d.sub}</text>`;
+    });
+    svg += `</svg>`;
+    s4ChartWrap.innerHTML = svg;
+  }
+  s4Slider.addEventListener('input', renderSlide4);
+
+  /* ================= SLIDE 5: 4-TAB MEMBER EXAMPLES ================= */
+  let s5ActiveTab = 0;
+  let s5OtRate = 2.5;
+  const s5Tabs = Array.from(document.querySelectorAll('#s5Tabs .tab-btn'));
+  const s5DetailsCard = document.getElementById('s5DetailsCard');
+  const s5ChartTitle = document.getElementById('s5ChartTitle');
+  const s5ChartSub = document.getElementById('s5ChartSub');
+  const s5ChartWrap = document.getElementById('s5ChartWrap');
+  const s5Takeaway = document.getElementById('s5Takeaway');
+
+  function renderSlide5() {
+    s5Tabs.forEach((b, i) => b.classList.toggle('active', i === s5ActiveTab));
+    let html = '', chartTitle = '', chartSub = '', takeaway = '';
+    let bars = [];
+
+    if (s5ActiveTab === 0) {
+      html = `
+        <div>
+          <span class="badge-pill badge-emerald" style="margin-bottom:10px;">Age 30 &rarr; 62 &bull; 32 Years &bull; $2.50/hr &bull; 2,000 hrs/yr</span>
+          <h3 style="font-size:20px;color:var(--white);margin-bottom:8px;">Young Journeyman</h3>
+          <p style="font-size:13px;line-height:1.5;color:var(--slate-200);margin-bottom:12px;">
+            Starts redirecting <strong>$5,000/yr</strong> ($160,000 total put in over 32 years). Because they have three decades of compounding ahead, the Annuity turns $160k into more than half a million dollars.
+          </p>
+          <div class="grid-2" style="gap:10px;">
+            <div class="mini-kpi green"><div class="mk-lbl">Annuity at 62 (7%)</div><div class="mk-val num">$551,091</div><div class="mk-sub">100% yours + family inheritance</div></div>
+            <div class="mini-kpi"><div class="mk-lbl">Local Pension (1.28%)</div><div class="mk-val num">$2,048/mo</div><div class="mk-sub">$24,576/yr &bull; Single Life</div></div>
+          </div>
+        </div>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--card-border);font-size:12.5px;color:var(--gold-300);">
+          <strong>Break-even age (even at 0% growth after 62): Age 84.4</strong> — past the average U.S. male lifespan (~82.3)!
+        </div>`;
+      chartTitle = 'Cash Value at Age 62 vs. 15 Years of Pension Checks';
+      chartSub = 'Comparing $551,091 personal Annuity vs. $160k put in & 15 yrs of Pension ($368,640)';
+      bars = [
+        { label: 'Dollars Put In', val: 160000, color: '#94a3b8' },
+        { label: 'Pension (15 yrs)', val: 368640, color: '#f87171' },
+        { label: 'Annuity at 62', val: 551091, color: '#34d399' }
+      ];
+      takeaway = '<strong>Why Annuity wins:</strong> A 30-year-old builds <strong>$551,091</strong> in personal family wealth — and never loses a dime to the flat 1.28% formula.';
+    } else if (s5ActiveTab === 1) {
+      const isFive = s5OtRate === 5;
+      const contrib = isFive ? 275000 : 137500;
+      const ann = isFive ? 612571 : 306286;
+      const penMo = isFive ? 3520 : 1760;
+      const pen10 = penMo * 12 * 10;
+      html = `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <span class="badge-pill badge-gold">Age 40 &rarr; 62 &bull; 22 Years &bull; 2,500 hrs/yr</span>
+            <div style="display:flex;gap:6px;">
+              <button class="pill-btn ${!isFive ? 'selected' : ''}" type="button" id="ot25Btn">$2.50/hr</button>
+              <button class="pill-btn ${isFive ? 'selected' : ''}" type="button" id="ot50Btn">$5.00/hr</button>
+            </div>
+          </div>
+          <h3 style="font-size:20px;color:var(--white);margin-bottom:8px;">Heavy Overtime Worker</h3>
+          <p style="font-size:13px;line-height:1.5;color:var(--slate-200);margin-bottom:12px;">
+            Works 2,500 hrs/yr — sacrificing nights, shutdowns, and weekends away from family to get ahead. At <strong>$${s5OtRate.toFixed(2)}/hr</strong> (${fmtMoney(2500 * s5OtRate)}/yr), every extra hour multiplies in their own Annuity.
+          </p>
+          <div class="grid-2" style="gap:10px;">
+            <div class="mini-kpi green"><div class="mk-lbl">Annuity at 62 (7%)</div><div class="mk-val num">${fmtMoney(ann)}</div><div class="mk-sub">${fmtMoney(contrib)} put in</div></div>
+            <div class="mini-kpi"><div class="mk-lbl">Local Pension (1.28%)</div><div class="mk-val num">${fmtMoney(penMo)}/mo</div><div class="mk-sub">Break-even age 76.5 (0% ret.)</div></div>
+          </div>
+        </div>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--card-border);font-size:12.5px;color:var(--emerald-300);">
+          <strong>Self-help reward:</strong> Stepping from $2.50/hr to $5.00/hr doubles this overtime worker's Annuity to <strong>$612,571</strong> — 100% owned by their family!
+        </div>`;
+      chartTitle = 'Overtime Reward at Age 62 ($' + s5OtRate.toFixed(2) + '/hr, 2,500 hrs/yr)';
+      chartSub = 'Total contributions vs. 10 years of Pension checks vs. Annuity cash at age 62';
+      bars = [
+        { label: 'Dollars Put In', val: contrib, color: '#94a3b8' },
+        { label: 'Pension (10 yrs)', val: pen10, color: '#f87171' },
+        { label: 'Annuity at 62', val: ann, color: '#34d399' }
+      ];
+      takeaway = '<strong>Honoring overtime sacrifice:</strong> Members who give up precious family time on overtime keep <strong>100% of the growth</strong> in the Annuity.';
+    } else if (s5ActiveTab === 2) {
+      html = `
+        <div>
+          <span class="badge-pill badge-coral" style="margin-bottom:10px;">Age 40 &rarr; 58 &bull; 18 Years &bull; $2.50/hr &bull; 2,000 hrs/yr</span>
+          <h3 style="font-size:20px;color:var(--white);margin-bottom:8px;">Single Parent Passing Before 62</h3>
+          <p style="font-size:13px;line-height:1.5;color:var(--slate-200);margin-bottom:12px;">
+            About <strong>17% of U.S. men</strong> pass away before reaching age 62. After 18 years ($90,000 put in), under the 2016 SPD pre-retirement rule (no spouse benefit, vested 10+ credits), the Local Pension pays just <strong>50% of raw contributions with zero growth</strong>.
+          </p>
+          <div class="grid-2" style="gap:10px;">
+            <div class="mini-kpi green"><div class="mk-lbl">Annuity to Kids</div><div class="mk-val num">$169,995</div><div class="mk-sub">100% of balance + all growth</div></div>
+            <div class="mini-kpi" style="border-color:var(--coral-border);"><div class="mk-lbl">Local Pension to Kids</div><div class="mk-val text-coral num">$45,000</div><div class="mk-sub">50% of $90k &bull; zero growth</div></div>
+          </div>
+        </div>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--card-border);font-size:12.5px;color:var(--emerald-300);">
+          <strong>3.8&times; more for your children:</strong> That is <strong>$124,995 extra</strong> straight to your kids when they need it most.
+        </div>`;
+      chartTitle = 'What Your Kids Receive If You Pass at Age 58';
+      chartSub = '18 years of $5,000/yr ($90,000 put in) — Annuity vs. Local Pension pre-retirement rule';
+      bars = [
+        { label: 'Pension (50% raw)', val: 45000, color: '#f87171' },
+        { label: 'Raw Put In', val: 90000, color: '#94a3b8' },
+        { label: 'Annuity (100%)', val: 169995, color: '#34d399' }
+      ];
+      takeaway = '<strong>Family protection:</strong> In the Annuity, your kids get <strong>$169,995</strong> (3.8&times; more than the $45,000 Local Pension death payout).';
+    } else {
+      html = `
+        <div>
+          <span class="badge-pill badge-gold" style="margin-bottom:10px;">Age 57 &rarr; 62 &bull; 5 Years &bull; $2.50/hr &bull; 2,000 hrs/yr</span>
+          <h3 style="font-size:20px;color:var(--white);margin-bottom:8px;">Near-Retiree (5 Years Left)</h3>
+          <p style="font-size:13px;line-height:1.5;color:var(--slate-200);margin-bottom:12px;">
+            Even with only 5 years until age 62 ($25,000 put in), putting new dollars into the Annuity still beats locking them into the Pension right away — because of the <strong>Jan 1, 2027 rollover rule</strong>.
+          </p>
+          <div class="grid-2" style="gap:10px;">
+            <div class="mini-kpi green"><div class="mk-lbl">Annuity at 62 (7%)</div><div class="mk-val num">$28,754</div><div class="mk-sub">Cash OR roll into Pension!</div></div>
+            <div class="mini-kpi"><div class="mk-lbl">Local Pension (1.28%)</div><div class="mk-val num">$320/mo</div><div class="mk-sub">Locked in one-way</div></div>
+          </div>
+        </div>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--card-border);font-size:12.5px;color:var(--gold-300);">
+          <strong>Zero downside for older members:</strong> Starting Jan 1, 2027, you can roll that $28,754 Annuity balance <strong>into</strong> the Local Pension at retirement if you prefer a monthly check!
+        </div>`;
+      chartTitle = 'Near-Retiree Value at Age 62 (5 Years, $25,000 Put In)';
+      chartSub = 'Annuity builds $28,754 cash AND still lets you roll into the Local Pension on Jan 1, 2027+';
+      bars = [
+        { label: 'Dollars Put In', val: 25000, color: '#94a3b8' },
+        { label: 'Pension (5 yrs)', val: 19200, color: '#f87171' },
+        { label: 'Annuity at 62', val: 28754, color: '#34d399' }
+      ];
+      takeaway = '<strong>Best of both worlds:</strong> Near-retirees lose nothing by choosing the Annuity — they keep full cash flexibility AND the 2027 rollover option.';
+    }
+
+    s5DetailsCard.innerHTML = html;
+    s5ChartTitle.textContent = chartTitle;
+    s5ChartSub.textContent = chartSub;
+    s5Takeaway.innerHTML = takeaway;
+
+    // Bind OT toggle buttons if Tab 1
+    const b25 = document.getElementById('ot25Btn');
+    const b50 = document.getElementById('ot50Btn');
+    if (b25) b25.addEventListener('click', () => { s5OtRate = 2.5; renderSlide5(); });
+    if (b50) b50.addEventListener('click', () => { s5OtRate = 5.0; renderSlide5(); });
+
+    // Render horizontal bar SVG
+    const maxVal = Math.max(...bars.map(b => b.val)) * 1.15;
+    const W = 500, H = 185, labelW = 128, padR = 88;
+    const plotW = W - labelW - padR;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Member scenario comparison chart">`;
+    bars.forEach((b, i) => {
+      const y = 20 + i * 54;
+      const bw = Math.max(8, (b.val / maxVal) * plotW);
+      svg += `<text x="${labelW - 10}" y="${y + 21}" text-anchor="end" fill="#e2e8f0" font-size="12.5" font-weight="700">${b.label}</text>`;
+      svg += `<rect x="${labelW}" y="${y + 4}" width="${plotW}" height="26" rx="6" fill="rgba(148,163,184,0.12)"/>`;
+      svg += `<rect x="${labelW}" y="${y + 4}" width="${bw}" height="26" rx="6" fill="${b.color}"/>`;
+      svg += `<text x="${labelW + bw + 8}" y="${y + 22}" fill="#ffffff" font-size="13" font-weight="800">${fmtMoney(b.val)}</text>`;
+    });
+    svg += `</svg>`;
+    s5ChartWrap.innerHTML = svg;
+  }
+
+  s5Tabs.forEach((b, i) => b.addEventListener('click', () => { s5ActiveTab = i; renderSlide5(); }));
+
+  /* ================= SLIDE 6: INTERACTIVE CALCULATOR ================= */
+  const cAge = document.getElementById('cAge');
+  const cHrs = document.getElementById('cHrs');
+  const cRate = document.getElementById('cRate');
+  const cRet = document.getElementById('cRet');
+  const cAgeVal = document.getElementById('cAgeVal');
+  const cHrsVal = document.getElementById('cHrsVal');
+  const cRateVal = document.getElementById('cRateVal');
+  const cRetVal = document.getElementById('cRetVal');
+  const cHrsPills = Array.from(document.querySelectorAll('#cHrsPills .pill-btn'));
+  const cRatePills = Array.from(document.querySelectorAll('#cRatePills .pill-btn'));
+
+  const outAnn62 = document.getElementById('outAnn62');
+  const outContrib = document.getElementById('outContrib');
+  const outPenMo = document.getElementById('outPenMo');
+  const outBE = document.getElementById('outBE');
+  const outBE5 = document.getElementById('outBE5');
+  const outFam67 = document.getElementById('outFam67');
+  const outFam67Sub = document.getElementById('outFam67Sub');
+  const cOtCallout = document.getElementById('cOtCallout');
+  const cChartWrap = document.getElementById('cChartWrap');
+
+  function updateCalculator() {
+    const age = parseInt(cAge.value, 10);
+    const yrs = Math.max(1, 62 - age);
+    const hrs = parseInt(cHrs.value, 10);
+    const rate = parseFloat(cRate.value);
+    const ret = parseFloat(cRet.value) / 100;
+
+    const annualContrib = hrs * rate;
+    const totalContrib = annualContrib * yrs;
+    const ann62 = annualContrib * ((Math.pow(1 + ret, yrs) - 1) / ret);
+    const penMo = totalContrib * 0.0128;
+    const penYr = penMo * 12;
+
+    const be0 = 62 + ann62 / penYr;
+
+    // Simulate age 62..90 at 5% post-retirement growth while matching penYr checks
+    const ages = [];
+    const penCum = [];
+    const annTotalVal = [];
+    const annRemBal = [];
+    let bal = ann62;
+    let be5Age = null;
+    let balAt67 = 0;
+
+    for (let t = 0; t <= 28; t++) {
+      const a = 62 + t;
+      ages.push(a);
+      const pCum = penYr * t;
+      penCum.push(pCum);
+      if (t === 0) {
+        annRemBal.push(bal);
+        annTotalVal.push(bal);
+      } else {
+        const prevBal = bal;
+        bal = bal * 1.05 - penYr;
+        if (bal <= 0 && be5Age === null) {
+          const frac = prevBal > 0 ? prevBal / (prevBal - bal) : 0;
+          be5Age = (a - 1) + frac;
+        }
+        const clamped = Math.max(0, bal);
+        if (t === 5) balAt67 = clamped;
+        annRemBal.push(clamped);
+        // Total wealth = checks drawn while balance lasted + remaining balance
+        if (bal > 0) annTotalVal.push(pCum + clamped);
+        else annTotalVal.push(annTotalVal[t - 1]);
+      }
+    }
+
+    // Update labels & pills
+    cAgeVal.textContent = `${age} yrs (${yrs} yrs left)`;
+    cHrsVal.textContent = `${hrs.toLocaleString('en-US')} hrs/yr`;
+    cRateVal.textContent = `$${rate.toFixed(2)}/hr (${fmtMoney(annualContrib)}/yr)`;
+    cRetVal.textContent = `${(ret * 100).toFixed(1)}%`;
+
+    cHrsPills.forEach(p => p.classList.toggle('selected', parseInt(p.dataset.hrs, 10) === hrs));
+    cRatePills.forEach(p => p.classList.toggle('selected', Math.abs(parseFloat(p.dataset.rate) - rate) < 0.01));
+
+    outAnn62.textContent = fmtMoney(ann62);
+    outContrib.textContent = `${fmtMoney(totalContrib)} put in`;
+    outPenMo.textContent = `${fmtMoney(penMo)}/mo`;
+    outBE.textContent = be0 > 99 ? '99+' : be0.toFixed(1);
+    outBE5.textContent = be5Age === null ? 'At 5% in ret.: 90+' : `At 5% in ret.: ${be5Age.toFixed(1)}`;
+    outFam67.textContent = fmtMoney(balAt67);
+    outFam67Sub.textContent = 'At 5% ret. (Pension: $0)';
+
+    if (rate >= 5 || hrs >= 2500) {
+      cOtCallout.innerHTML = `<strong>Overtime &amp; Rate Multiplier Active:</strong> At <strong>$${rate.toFixed(2)}/hr</strong> &amp; <strong>${hrs.toLocaleString('en-US')} hrs/yr</strong>, your Annuity hits <strong>${fmtMoney(ann62)}</strong> by age 62 — rewarding every extra hour you sacrifice for your family!`;
+    } else {
+      cOtCallout.innerHTML = `<strong>Try tapping $5/hr, $10/hr, or 2,500+ OT hrs:</strong> Stepping up your rate or working overtime multiplies personal family wealth up to <strong>nearly $1M+</strong>!`;
+    }
+
+    // Dynamic SVG Trajectory Chart (Age 62 to 90)
+    const W = 600, H = 225, padL = 62, padR = 18, padT = 22, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const maxY = Math.max(...penCum, ...annTotalVal, ann62) * 1.12;
+    const xAt = (ageVal) => padL + ((ageVal - 62) / 28) * plotW;
+    const yAt = (val) => padT + plotH - (val / maxY) * plotH;
+
+    const poly = (arr) => arr.map((v, i) => `${xAt(62 + i).toFixed(1)},${yAt(v).toFixed(1)}`).join(' ');
+
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Annuity vs Local Pension cumulative value from age 62 to 90">`;
+    // Y gridlines
+    for (let i = 0; i <= 4; i++) {
+      const gv = (maxY / 4) * i;
+      const gy = yAt(gv);
+      const lbl = gv >= 1000000 ? '$' + (gv / 1000000).toFixed(1) + 'M' : '$' + Math.round(gv / 1000) + 'k';
+      svg += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="rgba(148,163,184,0.16)" stroke-dasharray="3 3"/>`;
+      svg += `<text x="${padL - 8}" y="${gy + 4}" text-anchor="end" fill="#94a3b8" font-size="10.5" font-weight="600">${lbl}</text>`;
+    }
+    // X axis labels
+    [62, 67, 72, 77, 82, 87, 90].forEach(a => {
+      const gx = xAt(a);
+      svg += `<text x="${gx}" y="${H - 10}" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="600">Age ${a}</text>`;
+    });
+
+    // Avg blue-collar lifespan marker (~83)
+    const xLife = xAt(83);
+    svg += `<line x1="${xLife}" y1="${padT}" x2="${xLife}" y2="${padT + plotH}" stroke="#f5b942" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+    svg += `<text x="${xLife - 4}" y="${padT + 12}" text-anchor="end" fill="#f5b942" font-size="10" font-weight="700">Avg Lifespan (~82–84)</text>`;
+
+    // 0% break-even marker if inside 62..90
+    if (be0 >= 62.5 && be0 <= 89.5) {
+      const xBE = xAt(be0);
+      svg += `<line x1="${xBE}" y1="${padT + 18}" x2="${xBE}" y2="${padT + plotH}" stroke="rgba(203,213,225,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+      svg += `<text x="${xBE + 4}" y="${padT + 28}" fill="#cbd5e1" font-size="9.5" font-weight="700">0% BE: ${be0.toFixed(1)}</text>`;
+    }
+
+    // Gold dashed: Remaining Annuity Cash Balance
+    svg += `<polyline fill="none" stroke="#f5b942" stroke-width="2" stroke-dasharray="5 4" opacity="0.85" points="${poly(annRemBal)}"/>`;
+    // Coral: Pension Cumulative Checks
+    svg += `<polyline fill="none" stroke="#f87171" stroke-width="2.8" points="${poly(penCum)}"/>`;
+    // Emerald: Annuity Total Value (checks matched + family balance at 5%)
+    svg += `<polyline fill="none" stroke="#34d399" stroke-width="3.2" points="${poly(annTotalVal)}"/>`;
+
+    // Dots at age 62 & 83
+    svg += `<circle cx="${xAt(62)}" cy="${yAt(ann62)}" r="4.5" fill="#34d399"/>`;
+    svg += `<circle cx="${xAt(83)}" cy="${yAt(annTotalVal[21])}" r="4.5" fill="#34d399"/>`;
+    svg += `<circle cx="${xAt(83)}" cy="${yAt(penCum[21])}" r="4" fill="#f87171"/>`;
+    svg += `</svg>`;
+    cChartWrap.innerHTML = svg;
+  }
+
+  [cAge, cHrs, cRate, cRet].forEach(el => el.addEventListener('input', updateCalculator));
+  cHrsPills.forEach(btn => btn.addEventListener('click', () => {
+    cHrs.value = btn.dataset.hrs;
+    updateCalculator();
+  }));
+  cRatePills.forEach(btn => btn.addEventListener('click', () => {
+    cRate.value = btn.dataset.rate;
+    updateCalculator();
+  }));
+
+  /* ================= SLIDE 7: FAMILY MILESTONES ================= */
+  const s7Nav = Array.from(document.querySelectorAll('#s7Nav .ms-btn'));
+  const s7Content = document.getElementById('s7Content');
+  const s7Data = [
+    {
+      annTitle: '$169,995 Straight to Your Family',
+      annVal: '$169,995',
+      annDesc: 'If you pass at age 58 after 18 years ($90,000 put in at $5,000/yr, 7% growth), your spouse, kids, or beneficiary receive <strong>100% of your account</strong> — every dollar contributed plus every penny of growth.',
+      penTitle: '$45,000 (Single w/ Kids, 10+ Credits)',
+      penVal: '$45,000',
+      penDesc: 'Under the 2016 SPD pre-retirement rule (when no spouse benefit is payable), the Local Pension returns <strong>50% of raw contributions with zero investment growth</strong>. Your kids lose $124,995 compared to the Annuity.'
+    },
+    {
+      annTitle: 'Matched $1,408/mo + Huge Family Balance Left',
+      annVal: '$219,365 Left',
+      annDesc: 'After 5 years of drawing the exact same $1,408/mo ($84,480 total), your Annuity STILL leaves <strong>$219,365</strong> for your family (at 5% post-retirement growth) — or <strong>$160,549</strong> even at 0% growth!',
+      penTitle: 'Paid $84,480, Then Stops Completely',
+      penVal: '$0 Left',
+      penDesc: 'Single Life Pension paid $84,480 over 5 years, then stops at death — leaving <strong>$0</strong> to your family (unless you accepted a permanently reduced monthly check from day one).'
+    },
+    {
+      annTitle: '15 Years of Checks Matched + $144,806 Still Left',
+      annVal: '$144,806 Left',
+      annDesc: 'After 15 full years of matching the $1,408/mo pension check ($253,440 drawn), an Annuity earning 5% in retirement STILL has <strong>$144,806</strong> left in your family\'s name!',
+      penTitle: 'Paid $253,440, Then $0 Remaining',
+      penVal: '$0 Left',
+      penDesc: 'Single Life Pension paid $253,440 over 15 years and then ends with <strong>$0</strong> inheritance left behind for your spouse or children.'
+    },
+    {
+      annTitle: '25 Years Matched (Past Avg Lifespan) + Still Positive!',
+      annVal: '$23,358 Left',
+      annDesc: 'Even at age 87 — well past the ~82.3 U.S. male average lifespan — after 25 years of matching $1,408/mo checks ($422,400 drawn), the Annuity at 5% STILL has <strong>$23,358</strong> left for your family!',
+      penTitle: 'Paid $422,400 Only If You Live to 87',
+      penVal: '$0 Left',
+      penDesc: 'You have to outlive the average blue-collar lifespan just to match the Annuity\'s total payouts — and the Local Pension still leaves <strong>$0</strong> inheritance.'
+    }
+  ];
+
+  function renderSlide7(idx) {
+    s7Nav.forEach((b, i) => b.classList.toggle('active', i === idx));
+    const d = s7Data[idx];
+    s7Content.innerHTML = `
+      <div class="card card-emerald" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div class="kpi-label text-emerald">Profit Sharing Annuity (Your Family Keeps 100%)</div>
+          <div class="kpi-val text-emerald num" style="font-size:34px;margin:8px 0;">${d.annVal}</div>
+          <h3 style="font-size:16px;color:var(--white);margin-bottom:8px;">${d.annTitle}</h3>
+          <p style="font-size:13.5px;line-height:1.52;color:var(--slate-200);">${d.annDesc}</p>
+        </div>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(52,211,153,0.28);font-size:12px;color:var(--emerald-300);">
+          100% named beneficiary protection — spouse, kids, or estate.
+        </div>
+      </div>
+      <div class="card card-coral" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div class="kpi-label text-coral">Local 166 Pension (1.28% Single Life)</div>
+          <div class="kpi-val text-coral num" style="font-size:34px;margin:8px 0;">${d.penVal}</div>
+          <h3 style="font-size:16px;color:var(--white);margin-bottom:8px;">${d.penTitle}</h3>
+          <p style="font-size:13.5px;line-height:1.52;color:var(--slate-200);">${d.penDesc}</p>
+        </div>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(248,113,113,0.28);font-size:12px;color:#fca5a5;">
+          Choosing a survivor or 120-month option permanently cuts your monthly Pension check.
+        </div>
+      </div>`;
+  }
+  s7Nav.forEach((b, i) => b.addEventListener('click', () => renderSlide7(i)));
+
+  /* ================= INIT ================= */
+  renderSlide4();
+  renderSlide5();
+  updateCalculator();
+  renderSlide7(0);
+})();
+</script>
+</body>
+</html>
